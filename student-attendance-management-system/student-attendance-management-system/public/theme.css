@@ -1,0 +1,177 @@
+:root {
+  --ink: #1d3136;
+  --muted: #73868a;
+  --line: #e2eceb;
+  --purple: #0f766e;
+  --purple-dark: #115e59;
+  --bg: #f4f8f7;
+  --green: #248a67;
+  --orange: #d88343;
+}
+
+@property --present-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --marked-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.brand-mark {
+  background: var(--purple);
+  box-shadow: 0 5px 14px #0f766e44;
+}
+
+.login-art {
+  background: linear-gradient(145deg, #115e59, #168b84 70%, #45b8a4);
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 84% 2%, rgba(15, 118, 110, 0.1), transparent 34%),
+    radial-gradient(ellipse at 18% 68%, rgba(45, 122, 103, 0.05), transparent 43%),
+    linear-gradient(135deg, #f8fbfa 0%, #edf5f3 100%);
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 8px 11px;
+  background: #fff3e8;
+  color: #a35725;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #e5f4f1;
+  color: var(--purple);
+}
+
+.lavender,
+.student-avatar {
+  background: #e5f4f1;
+  color: var(--purple);
+}
+
+.btn-primary {
+  box-shadow: 0 5px 12px #0f766e22;
+}
+
+.btn-soft,
+.icon-btn {
+  background: #e5f4f1;
+  color: var(--purple);
+}
+
+.help-card {
+  background: #f0f8f6;
+  border-color: #e1efec;
+}
+
+.login-card input:focus,
+.modal input:focus,
+.date-input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px #0f766e22;
+}
+
+.page:not(.hidden) {
+  animation: rise-in 360ms ease-out both;
+}
+
+.page-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.donut {
+  background: conic-gradient(
+    var(--green) 0deg var(--present-angle),
+    var(--orange) var(--present-angle) var(--marked-angle),
+    #c7c9d4 var(--marked-angle) 360deg
+  );
+  transition:
+    --present-angle 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    --marked-angle 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel {
+  animation: rise-in 420ms ease-out both;
+}
+
+.stat-card {
+  animation: fade-in 420ms ease-out both;
+}
+
+.stats-grid .stat-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.stats-grid .stat-card:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.stats-grid .stat-card:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.stat-card,
+.quick-action {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #1d313610;
+}
+
+.quick-action:hover {
+  transform: translateX(4px);
+}
+
+@media (max-width: 760px) {
+  .demo-badge {
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
