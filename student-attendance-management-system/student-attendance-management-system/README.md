@@ -111,6 +111,14 @@ student-attendance-management-system/
 
 All endpoints except login and session-status require an authenticated admin session.
 
+## Deploy to Render
+
+1. Sign in to [Render](https://render.com/) and connect the GitHub repository `pravalikakuppam69/classflow-attendance-management`.
+2. Choose **New > Blueprint**, select the repository, and deploy using `render.yaml`.
+3. The blueprint generates `SESSION_SECRET` and `ADMIN_PASSWORD`. Find the generated `ADMIN_PASSWORD` in the service's **Environment** settings; the login username is `admin`.
+
+The free service uses an ephemeral filesystem. Its SQLite database and attendance records may be erased when the service restarts or redeploys, so use this deployment only for a demo and do not enter private student information.
+
 ## Important notes
 
 - This is a learning/college project starter. The default session store is Express's in-memory store; use a persistent session store and HTTPS before deploying for real institutional use.

@@ -13,6 +13,10 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 if (!SESSION_SECRET || SESSION_SECRET.length < 24) {
   console.error("Set SESSION_SECRET in your .env file (at least 24 characters).");
   process.exit(1);
